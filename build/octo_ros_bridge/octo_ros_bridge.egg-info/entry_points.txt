@@ -1,0 +1,3 @@
+[console_scripts]
+octo_action_adapter = octo_ros_bridge.octo_action_adapter:main
+octo_bridge_node = octo_ros_bridge.octo_bridge_node:main
