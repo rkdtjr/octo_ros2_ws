@@ -1,0 +1,17 @@
+package.xml
+setup.cfg
+setup.py
+octo_ros_bridge/__init__.py
+octo_ros_bridge/ocam_publisher.py
+octo_ros_bridge/octo_action_adapter.py
+octo_ros_bridge/octo_bridge_node.py
+octo_ros_bridge/octo_input_debug_node.py
+octo_ros_bridge.egg-info/PKG-INFO
+octo_ros_bridge.egg-info/SOURCES.txt
+octo_ros_bridge.egg-info/dependency_links.txt
+octo_ros_bridge.egg-info/entry_points.txt
+octo_ros_bridge.egg-info/requires.txt
+octo_ros_bridge.egg-info/top_level.txt
+octo_ros_bridge.egg-info/zip-safe
+resource/octo_ros_bridge
+scripts/octo_inference.py

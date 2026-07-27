@@ -28,19 +28,19 @@ def decode_image(encoded):
 
 
 def main():
-    print("Loading Octo-Small...")
+    print("Loading Octo.1..")
 
     model = OctoModel.load_pretrained(
         "hf://rail-berkeley/octo-small-1.5"
     )
 
     task = model.create_tasks(
-        texts=["pick up the wooden cube"]
+        texts=["pick up the bottle"]
     )
 
     action_statistics = (
         model.dataset_statistics[
-            "bridge_dataset"
+            "berkeley_autolab_ur5"
         ]["action"]
     )
 
@@ -60,9 +60,6 @@ def main():
     rng = jax.random.PRNGKey(0)
 
     print("Octo dual-camera inference started")
-    print("Instruction: pick up the black object")
-    print("image_primary: RealSense")
-    print("image_wrist: Azure Kinect")
 
     while True:
         parts = image_socket.recv_multipart()
@@ -115,18 +112,24 @@ def main():
 
         actions.block_until_ready()
         actions_np = np.asarray(actions)
+        print(
+            "actions shape:",
+            actions_np.shape,
+            "(batch, action_horizon, action_dim)",
+        )
 
         elapsed_ms = (
             time.perf_counter() - start
         ) * 1000.0
 
         result = {
-            "actions": actions_np.reshape(-1).tolist(),
+            "actions": actions_np[0].tolist(),
             "first_action": actions_np[0, 0].tolist(),
             "inference_ms": elapsed_ms,
         }
 
         try:
+            print("actions:",actions)
             action_socket.send_string(
                 json.dumps(result),
                 flags=zmq.NOBLOCK,

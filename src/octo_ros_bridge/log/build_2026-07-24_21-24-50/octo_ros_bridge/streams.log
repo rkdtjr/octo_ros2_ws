@@ -1,0 +1,29 @@
+[1.956s] Invoking command in '/home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge': CONDA_PROMPT_MODIFIER=(octo_env) DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(ros_jazzy_venv) (octo_env) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(ros_jazzy_venv) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge/build --no-deps symlink_data
+[2.532s] running develop
+[2.852s] running egg_info
+[2.852s] creating octo_ros_bridge.egg-info
+[2.905s] writing octo_ros_bridge.egg-info/PKG-INFO
+[2.905s] writing dependency_links to octo_ros_bridge.egg-info/dependency_links.txt
+[2.906s] writing entry points to octo_ros_bridge.egg-info/entry_points.txt
+[2.906s] writing requirements to octo_ros_bridge.egg-info/requires.txt
+[2.906s] writing top-level names to octo_ros_bridge.egg-info/top_level.txt
+[2.906s] writing manifest file 'octo_ros_bridge.egg-info/SOURCES.txt'
+[2.955s] reading manifest file 'octo_ros_bridge.egg-info/SOURCES.txt'
+[2.957s] writing manifest file 'octo_ros_bridge.egg-info/SOURCES.txt'
+[3.011s] running build_ext
+[3.011s] Creating /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/lib/python3.12/site-packages/octo-ros-bridge.egg-link (link to .)
+[3.012s] Installing ocam_publisher script to /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/lib/octo_ros_bridge
+[3.012s] Installing octo_action_adapter script to /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/lib/octo_ros_bridge
+[3.012s] Installing octo_bridge_node script to /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/lib/octo_ros_bridge
+[3.012s] Installing octo_input_debug_node script to /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/lib/octo_ros_bridge
+[3.012s] 
+[3.012s] Installed /home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge
+[3.013s] running symlink_data
+[3.013s] creating /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/share/ament_index
+[3.013s] creating /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/share/ament_index/resource_index
+[3.013s] creating /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/share/ament_index/resource_index/packages
+[3.013s] symbolically linking /home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge/resource/octo_ros_bridge -> /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/share/ament_index/resource_index/packages
+[3.013s] symbolically linking /home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge/package.xml -> /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/share/octo_ros_bridge
+[3.013s] creating /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/share/octo_ros_bridge/scripts
+[3.013s] symbolically linking /home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge/scripts/octo_inference.py -> /home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/share/octo_ros_bridge/scripts
+[3.115s] Invoked command in '/home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge' returned '0': CONDA_PROMPT_MODIFIER=(octo_env) DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(ros_jazzy_venv) (octo_env) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/sixr/octo_ros2_ws/src/octo_ros_bridge/install/octo_ros_bridge/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(ros_jazzy_venv) /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/sixr/octo_ros2_ws/src/octo_ros_bridge/build/octo_ros_bridge/build --no-deps symlink_data

@@ -24,6 +24,10 @@ class OctoRosBridge(Node):
         self.last_send_time = 0.0
         self.send_period = 0.05
 
+        # 카메라별 중앙 확대 배율
+        self.primary_zoom = 1.5
+        self.wrist_zoom = 1.0
+
         # 가장 최근에 Octo로 보낸 입력의 시작 시각
         self.last_cycle_start = None
 
@@ -66,10 +70,12 @@ class OctoRosBridge(Node):
             "ROS-Octo dual-camera bridge started"
         )
         self.get_logger().info(
-            "Primary: /camera/camera/color/image_raw"
+            "Primary: /camera/camera/color/image_raw "
+            f"| zoom={self.primary_zoom:.1f}"
         )
         self.get_logger().info(
-            "Wrist: /azure_camera/image_raw"
+            "Wrist: /azure_camera/image_raw "
+            f"| zoom={self.wrist_zoom:.1f}"
         )
 
     def azure_callback(self, msg):
@@ -85,9 +91,63 @@ class OctoRosBridge(Node):
             )
 
     @staticmethod
-    def encode_image(image_bgr, size):
-        resized = cv2.resize(
+    def center_crop_with_zoom(image_bgr, zoom):
+        """
+        원본 종횡비를 유지하면서 중앙 정사각형 영역을 크롭한다.
+
+        zoom=1.0:
+            짧은 변을 기준으로 최대 정사각형 크롭
+
+        zoom=1.5:
+            zoom=1.0보다 가로/세로 크롭 영역이 1/1.5로 감소하여
+            중앙 부분이 1.5배 확대된 효과
+        """
+        if image_bgr is None or image_bgr.size == 0:
+            return None
+
+        if zoom <= 0.0:
+            raise ValueError(
+                f"zoom must be greater than zero: {zoom}"
+            )
+
+        height, width = image_bgr.shape[:2]
+
+        base_crop_size = min(height, width)
+        crop_size = int(round(base_crop_size / zoom))
+
+        crop_size = max(
+            1,
+            min(crop_size, height, width),
+        )
+
+        start_x = (width - crop_size) // 2
+        start_y = (height - crop_size) // 2
+
+        end_x = start_x + crop_size
+        end_y = start_y + crop_size
+
+        return image_bgr[
+            start_y:end_y,
+            start_x:end_x,
+        ]
+
+    @classmethod
+    def encode_image(
+        cls,
+        image_bgr,
+        size,
+        zoom=1.0,
+    ):
+        cropped = cls.center_crop_with_zoom(
             image_bgr,
+            zoom,
+        )
+
+        if cropped is None or cropped.size == 0:
+            return None
+
+        resized = cv2.resize(
+            cropped,
             size,
             interpolation=cv2.INTER_AREA,
         )
@@ -120,20 +180,29 @@ class OctoRosBridge(Node):
                 desired_encoding="bgr8",
             )
 
+            # 외부 카메라:
+            # 중앙 정사각형 크롭 + 1.5배 확대 + 256x256
             primary_encoded = self.encode_image(
                 realsense_bgr,
                 (256, 256),
+                zoom=self.primary_zoom,
             )
 
+            # Wrist 카메라:
+            # 중앙 정사각형 크롭 + 확대 없음 + 128x128
             wrist_encoded = self.encode_image(
                 self.last_azure_image,
                 (128, 128),
+                zoom=self.wrist_zoom,
             )
 
             if (
                 primary_encoded is None
                 or wrist_encoded is None
             ):
+                self.get_logger().warning(
+                    "Image encoding failed"
+                )
                 return
 
             # 카메라 전처리 및 ZMQ 전송 직전부터
@@ -206,6 +275,12 @@ class OctoRosBridge(Node):
                 f"Action processing failed: {error}"
             )
 
+    def destroy_node(self):
+        self.image_socket.close(linger=0)
+        self.action_socket.close(linger=0)
+
+        return super().destroy_node()
+
 
 def main(args=None):
     rclpy.init(args=args)
@@ -220,7 +295,9 @@ def main(args=None):
 
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":

@@ -24,9 +24,23 @@ setup(
         ],
     },
     entry_points={
-        'console_scripts': [
-            'octo_bridge_node = octo_ros_bridge.octo_bridge_node:main',
-            'octo_action_adapter = octo_ros_bridge.octo_action_adapter:main',
+        "console_scripts": [
+            (
+                "octo_bridge_node = "
+                "octo_ros_bridge.octo_bridge_node:main"
+            ),
+            (
+                "octo_action_adapter = "
+                "octo_ros_bridge.octo_action_adapter:main"
+            ),
+            (
+                "octo_input_debug_node = "
+                "octo_ros_bridge.octo_input_debug_node:main"
+            ),
+            (
+                "ocam_publisher = "
+                "octo_ros_bridge.ocam_publisher:main",
+            )
         ],
     },
 )
