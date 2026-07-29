@@ -1,0 +1,87 @@
+octo_observation_bridge:
+  ros__parameters:
+    primary_topic: /octo/camera/primary/image_raw
+    wrist_topic: /octo/camera/wrist/image_raw
+    primary_debug_topic: /octo/debug/primary/image
+    wrist_debug_topic: /octo/debug/wrist/image
+    raw_action_topic: /octo/action/raw
+    status_topic: /octo/action/status
+    zmq_observation_endpoint: tcp://127.0.0.1:5555
+    zmq_action_endpoint: tcp://127.0.0.1:5556
+    zmq_observation_hwm: 3
+    zmq_action_hwm: 1
+    jpeg_quality: 90
+    observation_publish_period_sec: 0.05
+    action_receive_period_sec: 0.005
+    action_timeout_sec: 5.0
+    primary_zoom: 1.5
+    wrist_zoom: 1.0
+    primary_width: 256
+    primary_height: 256
+    wrist_width: 128
+    wrist_height: 128
+    history_length: 2
+
+octo_robot_action_controller:
+  ros__parameters:
+    action_topic: /octo/action/raw
+    command_action_topic: /octo/action/command
+    status_topic: /octo/action/status
+    joint_states_topic: /joint_states
+    base_frame: base
+    tcp_frame: tool0
+    move_group_name: ur_manipulator
+    ik_service_name: /compute_ik
+    trajectory_action_name: /scaled_joint_trajectory_controller/follow_joint_trajectory
+    motion_enabled: true
+    translation_scale: 1.0
+    rotation_scale: 1.0
+    translation_clip: 0.005
+    rotation_clip: 0.05
+    translation_deadband: 0.0
+    rotation_deadband: 0.0
+    action_duration: 0.2
+    tf_timeout: 0.2
+    ik_timeout: 0.1
+    trajectory_timeout: 1.0
+    action_timeout: 0.5
+    target_resync_position_threshold: 0.03
+    target_resync_rotation_threshold: 0.2
+    workspace_min: [-1.0, -1.0, 0.0]
+    workspace_max: [1.0, 1.0, 1.5]
+    octo_to_ur_rotation: [
+      1.0, 0.0, 0.0,
+      0.0, 1.0, 0.0,
+      0.0, 0.0, 1.0
+    ]
+    drop_action_while_busy: true
+    cancel_previous_goal: false
+    queue_latest_action: false
+    avoid_collisions: true
+    verbose_logging: true
+    action_logging_enabled: true
+    action_log_directory: "~/octo_robot_logs"
+    action_log_queue_size: 10000
+    joint_names: [""]
+    gripper_enabled: true
+    gripper_threshold: 0.5
+    gripper_inverted: false
+    gripper_set_io_service: /io_and_status_controller/set_io
+    gripper_digital_output_pin: 0
+    gripper_open_output_state: 0.0
+    gripper_close_output_state: 1.0
+    gripper_minimum_command_interval_sec: 0.2
+    gripper_service_timeout_sec: 1.0
+
+octo_inference:
+  ros__parameters:
+    model_path: hf://rail-berkeley/octo-base-1.5
+    statistics_key: berkeley_autolab_ur5
+    language_command: pick up the wooden cube
+    observation_endpoint: tcp://127.0.0.1:5555
+    action_endpoint: tcp://127.0.0.1:5556
+    observation_hwm: 3
+    action_hwm: 1
+    receive_timeout_ms: 500
+    observation_timeout_sec: 0.5
+    random_seed: 0

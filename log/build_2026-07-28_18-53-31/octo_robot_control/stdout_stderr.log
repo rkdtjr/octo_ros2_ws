@@ -1,0 +1,64 @@
+running egg_info
+creating ../../build/octo_robot_control/octo_robot_control.egg-info
+writing ../../build/octo_robot_control/octo_robot_control.egg-info/PKG-INFO
+writing dependency_links to ../../build/octo_robot_control/octo_robot_control.egg-info/dependency_links.txt
+writing entry points to ../../build/octo_robot_control/octo_robot_control.egg-info/entry_points.txt
+writing requirements to ../../build/octo_robot_control/octo_robot_control.egg-info/requires.txt
+writing top-level names to ../../build/octo_robot_control/octo_robot_control.egg-info/top_level.txt
+writing manifest file '../../build/octo_robot_control/octo_robot_control.egg-info/SOURCES.txt'
+reading manifest file '../../build/octo_robot_control/octo_robot_control.egg-info/SOURCES.txt'
+writing manifest file '../../build/octo_robot_control/octo_robot_control.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/sixr/octo_ros2_ws/build/octo_robot_control/build
+creating /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib
+creating /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+copying octo_robot_control/image_utils.py -> /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+copying octo_robot_control/logging_utils.py -> /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+copying octo_robot_control/zmq_protocol.py -> /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+copying octo_robot_control/transform_utils.py -> /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+copying octo_robot_control/action_model.py -> /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+copying octo_robot_control/__init__.py -> /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+copying octo_robot_control/robot_action_controller.py -> /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+copying octo_robot_control/observation_bridge_node.py -> /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+copying octo_robot_control/gripper_controller.py -> /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control
+running install
+running install_lib
+creating /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+copying /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control/image_utils.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+copying /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control/logging_utils.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+copying /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control/zmq_protocol.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+copying /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control/transform_utils.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+copying /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control/action_model.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+copying /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control/__init__.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+copying /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control/robot_action_controller.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+copying /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control/observation_bridge_node.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+copying /home/sixr/octo_ros2_ws/build/octo_robot_control/build/lib/octo_robot_control/gripper_controller.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control
+byte-compiling /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control/image_utils.py to image_utils.cpython-312.pyc
+byte-compiling /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control/logging_utils.py to logging_utils.cpython-312.pyc
+byte-compiling /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control/zmq_protocol.py to zmq_protocol.cpython-312.pyc
+byte-compiling /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control/transform_utils.py to transform_utils.cpython-312.pyc
+byte-compiling /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control/action_model.py to action_model.cpython-312.pyc
+byte-compiling /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control/robot_action_controller.py to robot_action_controller.cpython-312.pyc
+byte-compiling /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control/observation_bridge_node.py to observation_bridge_node.cpython-312.pyc
+byte-compiling /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control/gripper_controller.py to gripper_controller.cpython-312.pyc
+running install_data
+creating /home/sixr/octo_ros2_ws/install/octo_robot_control/share/ament_index
+creating /home/sixr/octo_ros2_ws/install/octo_robot_control/share/ament_index/resource_index
+creating /home/sixr/octo_ros2_ws/install/octo_robot_control/share/ament_index/resource_index/packages
+copying resource/octo_robot_control -> /home/sixr/octo_ros2_ws/install/octo_robot_control/share/ament_index/resource_index/packages
+copying package.xml -> /home/sixr/octo_ros2_ws/install/octo_robot_control/share/octo_robot_control
+copying README.md -> /home/sixr/octo_ros2_ws/install/octo_robot_control/share/octo_robot_control
+creating /home/sixr/octo_ros2_ws/install/octo_robot_control/share/octo_robot_control/launch
+copying launch/octo_robot.launch.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/share/octo_robot_control/launch
+creating /home/sixr/octo_ros2_ws/install/octo_robot_control/share/octo_robot_control/config
+copying config/octo_robot.yaml -> /home/sixr/octo_ros2_ws/install/octo_robot_control/share/octo_robot_control/config
+creating /home/sixr/octo_ros2_ws/install/octo_robot_control/share/octo_robot_control/scripts
+copying scripts/octo_inference.py -> /home/sixr/octo_ros2_ws/install/octo_robot_control/share/octo_robot_control/scripts
+running install_egg_info
+Copying ../../build/octo_robot_control/octo_robot_control.egg-info to /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/python3.12/site-packages/octo_robot_control-1.0.0-py3.12.egg-info
+running install_scripts
+Installing observation_bridge script to /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/octo_robot_control
+Installing robot_action_controller script to /home/sixr/octo_ros2_ws/install/octo_robot_control/lib/octo_robot_control
+writing list of installed files to '/home/sixr/octo_ros2_ws/build/octo_robot_control/install.log'

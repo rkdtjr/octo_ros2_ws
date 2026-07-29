@@ -1,1 +1,0 @@
-/home/sixr/octo_ros2_ws/src/octo_ros_bridge/scripts/octo_inference.py
