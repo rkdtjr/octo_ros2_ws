@@ -1,3 +1,0 @@
-[console_scripts]
-observation_bridge = octo_robot_control.observation_bridge_node:main
-robot_action_controller = octo_robot_control.robot_action_controller:main

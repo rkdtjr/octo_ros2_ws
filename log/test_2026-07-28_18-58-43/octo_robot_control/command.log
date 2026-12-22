@@ -1,2 +1,0 @@
-Invoking command in '/home/sixr/octo_ros2_ws/src/octo_robot_control': CONDA_PROMPT_MODIFIER=(base) DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(ros_jazzy_venv) PYTHONDONTWRITEBYTECODE=1 VIRTUAL_ENV_PROMPT=(ros_jazzy_venv) /home/sixr/ros_jazzy_venv/bin/python -m unittest -v
-Invoked command in '/home/sixr/octo_ros2_ws/src/octo_robot_control' returned '0': CONDA_PROMPT_MODIFIER=(base) DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(ros_jazzy_venv) PYTHONDONTWRITEBYTECODE=1 VIRTUAL_ENV_PROMPT=(ros_jazzy_venv) /home/sixr/ros_jazzy_venv/bin/python -m unittest -v
