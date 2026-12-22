@@ -1,0 +1,16 @@
+# colcon 빌드 결과물
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE, OS
+.idea/
+.DS_Store
+Thumbs.db
